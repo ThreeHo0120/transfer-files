@@ -1,0 +1,26 @@
+{
+  "name": "landisk",
+  "version": "1.12.0",
+  "private": true,
+  "description": "方寸 · 局域网文件与文本中转站",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.js",
+    "package": "node scripts/package.js"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "busboy": "^1.6.0",
+    "archiver": "^7.0.1",
+    "sharp": "0.35.5",
+    "mime-types": "^3.0.1"
+  },
+  "overrides": { "glob": "10.5.0" },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  }
+}

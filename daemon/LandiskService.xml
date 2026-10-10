@@ -1,0 +1,6 @@
+<service>
+  <id>Landisk</id><name>方寸局域网网盘</name><description>局域网文件与文本中转服务</description>
+  <executable>%BASE%\..\node.exe</executable><arguments>"%BASE%\..\server\index.js"</arguments><workingdirectory>%BASE%\..</workingdirectory>
+  <startmode>Automatic</startmode><stoptimeout>15sec</stoptimeout><onfailure action="restart" delay="10 sec"/>
+  <logpath>%BASE%\..\data\logs</logpath><log mode="roll-by-size"><sizeThreshold>10240</sizeThreshold><keepFiles>3</keepFiles></log>
+</service>

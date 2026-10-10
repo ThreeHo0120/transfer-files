@@ -1,0 +1,11 @@
+node_modules/
+data/
+files/
+dist/
+.tools/
+android/build/
+android/signing/
+windows/*.exe
+daemon/*.exe
+*.log
+verification/

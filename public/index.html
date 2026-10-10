@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181b19"><meta name="description" content="在自己的局域网里，传文件、留文本。">
+  <title>方寸 · 局域网网盘</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/app-icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="js-error" role="alert" hidden></div>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="方寸首页"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>方寸<small>LAN DISK</small></span></a>
+    <div class="nav-caption" id="nav-caption">我的局域网</div>
+    <nav id="navigation" aria-label="主导航"></nav>
+    <div class="sidebar-bottom">
+      <div class="connection"><span class="status-dot"></span><div><strong id="connection-label">正在连接</strong><small id="connection-address">本机服务</small></div><button class="icon-button" id="copy-address" title="复制访问地址" aria-label="复制访问地址"></button></div>
+      <div class="sidebar-foot"><a id="admin-link" href="/admin">管理网盘 <span>↗</span></a><button id="theme-toggle" class="icon-button" title="切换外观" aria-label="切换外观"></button></div>
+    </div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><div class="topbar-location"><span class="mobile-brand">方寸</span><span class="topbar-divider">/</span><span id="topbar-title">临时中转</span></div><div class="topbar-right"><span class="local-pill"><span class="status-dot"></span>仅在局域网</span><button class="icon-button" id="refresh" title="刷新列表" aria-label="刷新列表"></button></div></header>
+    <main id="main">
+      <section class="page-heading"><div><div class="eyebrow" id="eyebrow">TRANSFER</div><h1 id="page-title">临时中转</h1><p id="page-description">随手传过来，取走就好。</p></div><div class="heading-actions" id="heading-actions"></div></section>
+      <section class="toolbar" id="toolbar"><div class="toolbar-left"><div class="search-wrap"><span id="search-icon"></span><input id="search" type="search" placeholder="搜索当前列表" aria-label="搜索当前列表"><kbd>/</kbd></div><select id="type-filter" aria-label="筛选文件类型"><option value="all">全部类型</option><option value="image">图片</option><option value="video">视频</option><option value="file">其他文件</option><option value="folder">文件夹</option></select></div><div class="toolbar-right"><span id="item-count"></span><div class="view-switch" role="group" aria-label="显示方式"><button id="view-grid" class="icon-button" title="卡片视图" aria-label="卡片视图"></button><button id="view-list" class="icon-button" title="列表视图" aria-label="列表视图"></button></div></div></section>
+      <div id="breadcrumbs" class="breadcrumbs" hidden></div>
+      <section id="content" aria-live="polite"><div class="loading">正在读取文件…</div></section>
+      <footer class="page-footer"><span>文件留在你的设备上</span><span id="footer-note">方寸 · LAN DISK</span></footer>
+    </main>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="手机导航"></nav>
+  <div id="selection-bar" class="selection-bar" hidden><button id="cancel-selection" class="icon-button" aria-label="取消选择"></button><span id="selection-count"></span><button id="select-all" class="text-button">全选</button><button id="batch-download" class="button primary small">打包下载</button></div>
+  <button id="fab" class="fab" data-native-upload title="上传文件" aria-label="上传文件"></button>
+  <div id="upload-menu" class="upload-menu" hidden><span class="menu-caption">选择文件来源</span><button id="pick-photos"></button><button id="pick-files"></button></div>
+  <input type="file" id="file-input" multiple hidden><input type="file" id="photo-input" multiple accept="image/*,video/*" hidden>
+  <section id="upload-queue" class="upload-queue" hidden aria-label="上传队列"><header><div><strong>上传队列</strong><small id="queue-summary"></small></div><button id="close-queue" class="icon-button" aria-label="收起上传队列"></button></header><div id="queue-items"></div></section>
+  <dialog id="action-dialog" class="action-dialog"><form id="dialog-form"><div class="dialog-heading"><h2 id="dialog-title"></h2><button type="button" id="dialog-close" class="icon-button" aria-label="关闭对话框"></button></div><p id="dialog-description"></p><div id="dialog-fields"></div><p id="dialog-error" class="field-error" role="alert"></p><div class="dialog-actions"><button type="button" id="dialog-cancel" class="button">取消</button><button id="dialog-submit" type="submit" class="button primary">确定</button></div></form></dialog>
+  <dialog id="viewer" class="viewer"><div class="viewer-top"><span id="viewer-title"></span><div><a id="viewer-download" class="icon-button" title="下载文件" aria-label="下载文件"></a><button id="viewer-close" class="icon-button" title="关闭预览" aria-label="关闭预览"></button></div></div><button id="viewer-prev" class="viewer-arrow prev" aria-label="上一项"></button><div id="viewer-body"></div><button id="viewer-next" class="viewer-arrow next" aria-label="下一项"></button><div id="viewer-counter"></div></dialog>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="drop-overlay" class="drop-overlay" hidden><div><span id="drop-icon"></span><strong>松开，上传到这里</strong><p id="drop-target"></p></div></div>
+</body>
+</html>
