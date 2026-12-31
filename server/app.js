@@ -191,7 +191,7 @@ async function createApp(options = {}) {
   app.put('/api/admin/config', wrap(async (req, res) => {
     await state.mutate(async () => {
       const next = { ...state.config };
-      for (const [name, minimum, maximum] of [['port', 1024, 65535], ['tempMinutes', 1, 525600], ['uploadLimitMB', 0, 1048576], ['recycleDays', 0, 36500]]) {
+      for (const [name, minimum, maximum] of [['port', 1024, 65535], ['tempMinutes', 1, 525600], ['uploadLimitMB', 0, 2097152], ['recycleDays', 0, 36500]]) {
         if (req.body[name] !== undefined) { if (!Number.isInteger(req.body[name]) || req.body[name] < minimum || req.body[name] > maximum) throw new AppError(`${name} 设置超出允许范围。`); next[name] = req.body[name]; }
       }
       if (req.body.workspace !== undefined) {

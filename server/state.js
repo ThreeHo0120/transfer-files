@@ -8,7 +8,7 @@ async function createState(options = {}) {
   const applicationRoot = path.resolve(__dirname, '..');
   const data = path.resolve(options.data || process.env.LANDISK_DATA || path.join(applicationRoot, 'data'));
   await fs.mkdir(data, { recursive: true });
-  const defaults = { workspace: path.join(applicationRoot, 'files'), port: 6100, tempMinutes: 60, uploadLimitMB: 0, recycleDays: 30 };
+  const defaults = { workspace: process.env.LANDISK_WORKSPACE || path.join(applicationRoot, 'files'), port: 6100, tempMinutes: 60, uploadLimitMB: 2097152, recycleDays: 30 };
   const configFile = path.join(data, 'config.json');
   let config = { ...defaults, ...await jsonRead(configFile, {}), ...options.config };
   await fs.mkdir(config.workspace, { recursive: true });
