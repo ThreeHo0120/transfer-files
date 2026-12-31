@@ -1,7 +1,7 @@
 name: fangcun
 description: "Fangcun LAN file transfer for Windows."
 publish_to: 'none'
-version: 1.12.0+1
+version: 1.12.1+2
 
 environment:
   sdk: ^3.14.4

@@ -1,7 +1,15 @@
+#ifdef Offline
+  #define WebViewInstaller "WebView2Setup-x64.exe"
+  #define InstallerName "Fangcun-Setup-x64-Offline"
+#else
+  #define WebViewInstaller "WebView2Bootstrapper.exe"
+  #define InstallerName "Fangcun-Setup-x64"
+#endif
+
 [Setup]
 AppId=Fangcun.Desktop
 AppName=Fangcun
-AppVersion=1.12.0
+AppVersion=1.12.1
 DefaultDirName={localappdata}\Programs\Fangcun
 DefaultGroupName=Fangcun
 DisableDirPage=no
@@ -14,7 +22,7 @@ WizardStyle=modern
 SetupIconFile=windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\fangcun.exe
 OutputDir=..\dist
-OutputBaseFilename=Fangcun-Setup-x64
+OutputBaseFilename={#InstallerName}
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=yes
@@ -29,7 +37,7 @@ Name: "autostart"; Description: "Start Fangcun when I sign in to Windows"; Group
 
 [Files]
 Source: "..\dist\fangcun-desktop-stage\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\.tools\WebView2Setup-x64.exe"; Flags: dontcopy
+Source: "..\.tools\{#WebViewInstaller}"; Flags: dontcopy
 
 [Icons]
 Name: "{autoprograms}\Fangcun"; Filename: "{app}\fangcun.exe"; WorkingDir: "{app}"
@@ -69,12 +77,16 @@ var
 begin
   Result := '';
   if HasWebView2 then Exit;
-  ExtractTemporaryFile('WebView2Setup-x64.exe');
-  if not Exec(ExpandConstant('{tmp}\WebView2Setup-x64.exe'), '/silent /install', '',
+  ExtractTemporaryFile('{#WebViewInstaller}');
+  if not Exec(ExpandConstant('{tmp}\{#WebViewInstaller}'), '/silent /install', '',
     SW_HIDE, ewWaitUntilTerminated, ExitCode) then begin
     Result := 'Unable to start the Microsoft Edge WebView2 Runtime installer.';
     Exit;
   end;
-  if not HasWebView2 then
+  if not HasWebView2 then begin
     Result := Format('Microsoft Edge WebView2 Runtime is unavailable. Installer exit code: %d.', [ExitCode]);
+#ifndef Offline
+    Result := Result + ' Check your internet connection or use Fangcun-Setup-x64-Offline.exe.';
+#endif
+  end;
 end;

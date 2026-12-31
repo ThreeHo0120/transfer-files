@@ -64,6 +64,14 @@ function setupIcons() {
   $('#pick-photos').innerHTML = icon('image') + t('相册 · 图片与视频'); $('#pick-files').innerHTML = icon('file') + t('文件 · 任意格式');
   $('#nav-caption').textContent = admin ? t('管理工作区') : t('我的局域网');
   if (admin) { $('#admin-link').href = '/'; $('#admin-link').innerHTML = html`返回网盘 <span>↗</span>`; }
+  if (new URLSearchParams(location.search).get('desktop') === '1') {
+    document.body.classList.add('desktop-mode');
+    for (const link of document.querySelectorAll('.brand, #admin-link')) {
+      const url = new URL(link.href);
+      url.searchParams.set('desktop', '1');
+      link.href = url.href;
+    }
+  }
 }
 function navigation() {
   const navigationMarkup = pages.map(page => `<button class="nav-item ${state.page === page.id ? 'active' : ''}" data-page="${page.id}">${icon(page.icon)}<span>${page.name}</span>${page.id === 'temp' ? html`<small>临时</small>` : ''}</button>`).join('');

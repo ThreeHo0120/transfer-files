@@ -1,0 +1,42 @@
+/* Keep the embedded page readable when the Windows window is resized. */
+.desktop-mode {
+  scrollbar-color: var(--line) var(--bg);
+  scrollbar-width: thin;
+}
+
+.desktop-mode .topbar {
+  height: 52px;
+  padding-inline: clamp(16px, 3.2vw, 36px);
+}
+
+.desktop-mode main {
+  padding-top: clamp(16px, 4vh, 32px);
+  padding-inline: clamp(16px, 3.2vw, 36px);
+}
+
+.desktop-mode .page-heading {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: clamp(14px, 3vh, 26px);
+}
+
+.desktop-mode .empty {
+  min-height: clamp(188px, 40vh, 310px);
+  padding: clamp(14px, 3vh, 26px) 16px;
+}
+
+.desktop-mode .empty-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+}
+
+.desktop-mode .empty p {
+  margin-bottom: 12px;
+}
+
+@media (min-width: 761px) {
+  .desktop-mode .fab {
+    display: none;
+  }
+}

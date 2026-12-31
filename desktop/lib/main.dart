@@ -234,7 +234,7 @@ class _DriveWindowState extends State<DriveWindow> {
       );
       final port = await ready.future.timeout(const Duration(seconds: 20));
       if (!mounted) return;
-      await _view!.loadUrl('http://127.0.0.1:$port/');
+      await _view!.loadUrl('http://127.0.0.1:$port/?desktop=1');
       if (mounted && identical(_service, service)) setState(() => _port = port);
     } catch (error) {
       final service = _service;
@@ -265,7 +265,9 @@ class _DriveWindowState extends State<DriveWindow> {
     final port = _port;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Fangcun'),
+        toolbarHeight: 42,
+        backgroundColor: const Color(0xff232723),
+        surfaceTintColor: Colors.transparent,
         actions: [
           IconButton(
             tooltip: _label('登录自启', 'Startup'),
@@ -277,14 +279,14 @@ class _DriveWindowState extends State<DriveWindow> {
             icon: const Icon(Icons.home_outlined),
             onPressed: port == null
                 ? null
-                : () => _view!.loadUrl('http://127.0.0.1:$port/'),
+                : () => _view!.loadUrl('http://127.0.0.1:$port/?desktop=1'),
           ),
           IconButton(
             tooltip: _label('管理页面', 'Administration'),
             icon: const Icon(Icons.settings_outlined),
             onPressed: port == null
                 ? null
-                : () => _view!.loadUrl('http://127.0.0.1:$port/admin'),
+                : () => _view!.loadUrl('http://127.0.0.1:$port/admin?desktop=1'),
           ),
           IconButton(
             tooltip: _label('刷新', 'Refresh'),
